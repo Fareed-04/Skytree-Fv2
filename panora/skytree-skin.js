@@ -62,6 +62,9 @@
   var TOWER_SIL = [[-1.33,22.3],[1.5,21.97],[3.47,21.57],[3.84,20.6],[12.41,20.15],[16.27,19.55],[17.05,19.02],[17.48,18.02],[17.55,17.52],[17.37,17.03],[17.31,16.03],[17.69,15.51],[17.9,15],[17.93,14.5],[17.66,14],[17.73,10.44],[17.84,9.92],[18.09,9.4],[17.48,8.9],[17.3,8.39],[17.37,2.23],[17.48,1.72],[17.9,1.21],[17.64,0.7],[17.61,-7.74],[18.38,-8.21],[17.84,-8.7],[17.82,-9.64],[18.67,-10.09],[19.32,-10.54],[19.86,-11.45],[20.42,-11.88],[21.77,-12.28],[21.67,-12.73],[21.38,-13.2],[21.35,-18.38],[21.62,-18.78],[21.72,-19.18],[21.57,-20.41],[21.65,-23.89],[21.48,-24.27],[13.55,-26.93],[5.54,-29.07],[-1.76,-30.53],[-7.92,-23.86],[-9.98,-21.38],[-10.15,12.92],[-10.29,13.4],[-9.99,14.88],[-9.91,15.85],[-10.43,16.76],[-9.22,18.79],[-7.89,19.39],[-6.2,20.02],[-3.88,22.11]];
   var GROUND_PLAN = { src: 'media/map_1280D8C1_3D78_92B8_41C1_CFC9F2536297_en_1.webp', aspect: 623 / 1024 };
   var DOOR = { item: 'PanoramaPlayListItem_611239D3_4009_AEEB_4191_B9455DED3DFE', yaw: 95.26, pitch: -1.44, index: 35 };
+  /* Lobby arrival view: door behind, fountain ahead, reception right, lounge left
+     (Panora, 15 Dec 2026). The camera call must go through rootPlayer, not tour.player. */
+  var LOBBY_VIEW = { yaw: 95.26, pitch: -1.44 };
   function floorName(i) { return i === 0 ? 'Ground floor' : 'Level ' + i; }
 
   /* Area map. Coordinates checked against Google Maps / OpenStreetMap, Dec 2026. */
@@ -170,8 +173,11 @@
      Experience chooser (splash) + Render experience
      The splash shows at once; the 3DVista tour keeps loading behind it.
      ========================================================================== */
-  var RENDERS = {"day":{"w":1400,"h":1449,"sil":[[417,180],[435,145],[592,145],[613,180],[613,268],[643,262],[675,245],[697,245],[730,262],[762,268],[762,180],[791,145],[948,145],[965,180],[960,850],[1000,868],[1005,1205],[387,1205],[390,868],[420,850]],"lines":[1205,1058,979,860,826,792,757,723,689,655,621,587,552,518,484,450]},"night":{"w":1407,"h":2500,"sil":[[231,375],[256,327],[569,327],[587,375],[587,585],[650,577],[681,562],[743,562],[775,577],[831,585],[831,375],[850,327],[1162,327],[1187,375],[1218,637],[1218,1387],[1350,1487],[1381,1874],[1381,2230],[31,2230],[31,1874],[62,1487],[187,1387],[187,637]],"lines":[2230,1893,1718,1487,1434,1381,1328,1275,1221,1168,1115,1062,1009,956,903,850]}};
+  var RENDERS = {"day":{"w":1400,"h":1449,"sil":[[417,180],[435,145],[592,145],[613,180],[613,268],[643,262],[675,245],[697,245],[730,262],[762,268],[762,180],[791,145],[948,145],[965,180],[960,850],[1000,868],[1005,1205],[387,1205],[390,868],[420,850]],"lines":[1205,1058,979,860,792,757,723,680,617,554,491,428,364,301,238,175]},"night":{"w":1407,"h":2500,"sil":[[231,375],[256,327],[569,327],[587,375],[587,585],[650,577],[681,562],[743,562],[775,577],[831,585],[831,375],[850,327],[1162,327],[1187,375],[1218,637],[1218,1387],[1350,1487],[1381,1874],[1381,2230],[31,2230],[31,1874],[62,1487],[187,1387],[187,637]],"lines":[2230,1893,1718,1487,1377,1320,1265,1195,1093,991,888,786,682,580,478,376]},"dayW":{"w":2576,"h":1449,"sil":[[1042,180],[1060,145],[1217,145],[1238,180],[1238,268],[1268,262],[1300,245],[1322,245],[1355,262],[1387,268],[1387,180],[1416,145],[1573,145],[1590,180],[1585,850],[1625,868],[1630,1205],[1012,1205],[1015,868],[1045,850]],"lines":[1205,1058,979,860,792,757,723,680,617,554,491,428,364,301,238,175]},"nightW":{"w":2560,"h":1440,"sil":[[1008.1,216.0],[1022.5,188.4],[1202.7,188.4],[1213.1,216.0],[1213.1,337.0],[1249.4,332.4],[1267.3,323.7],[1303.0,323.7],[1321.4,332.4],[1353.7,337.0],[1353.7,216.0],[1364.6,188.4],[1544.3,188.4],[1558.7,216.0],[1576.6,366.9],[1576.6,798.9],[1652.6,856.5],[1670.5,1079.4],[1670.5,1284.5],[892.9,1284.5],[892.9,1079.4],[910.7,856.5],[982.7,798.9],[982.7,366.9]],"lines":[1284.5,1090.4,989.6,856.5,793.2,760.3,728.6,688.3,629.6,570.8,511.5,452.7,392.8,334.1,275.3,216.6]}};
   RENDERS.day.src = 'panora/assets/render-day.jpg'; RENDERS.night.src = 'panora/assets/render-night.jpg';
+  RENDERS.dayW.src = 'panora/assets/render-day-wide.jpg'; RENDERS.nightW.src = 'panora/assets/render-night-wide.jpg';
+  /* Wide screens get the full-width renders, tall screens the portrait ones. */
+  function renderKey(tod) { return tod + (window.innerWidth / window.innerHeight > 1.15 ? 'W' : ''); }
   /* Floor content for the render experience. Copy is a draft: replace with the
      developer's official floor list. target: where "Enter floor" goes. */
   function renderFloor(i) {
@@ -243,17 +249,14 @@
 
     /* ---------- Render experience ---------- */
     var bgA = el('div', { class: 'st-rx__bg' });
-    var imgDay = el('img', { class: 'st-rx__img is-on', src: RENDERS.day.src, alt: 'Sky Tree Tower by day', decoding: 'async' });
+    var imgDay = el('img', { class: 'st-rx__img is-on', alt: 'Sky Tree Tower by day', decoding: 'async' });
     var imgNight = el('img', { class: 'st-rx__img', alt: 'Sky Tree Tower by night', decoding: 'async' });
     var svgEl = sv('svg', { class: 'st-rx__svg', preserveAspectRatio: 'none' });
-    var clip = sv('clipPath', { id: 'st-rx-clip' }); var clipPoly = sv('polygon', {}); clip.appendChild(clipPoly);
-    var defs = sv('defs', {}); defs.appendChild(clip); svgEl.appendChild(defs);
-    var gBands = sv('g', { 'clip-path': 'url(#st-rx-clip)' }); svgEl.appendChild(gBands);
-    var outline = sv('polygon', { class: 'st-rx__outline' }); svgEl.appendChild(outline);
     var NF = RENDERS.day.lines.length - 1;
-    var bands = [], seps = [];
-    for (var i = 0; i < NF; i++) { var r = sv('rect', { class: 'st-rx__band' }); gBands.appendChild(r); bands.push(r); }
-    for (var j = 0; j <= NF; j++) { var l = sv('line', { class: 'st-rx__sep' }); gBands.appendChild(l); seps.push(l); }
+    /* One polygon per floor: the floor's slice of the tower silhouette.
+       Only the hovered or selected floor is drawn. */
+    var bands = [];
+    for (var i = 0; i < NF; i++) { var r = sv('polygon', { class: 'st-rx__band' }); svgEl.appendChild(r); bands.push(r); }
     var stage = el('div', { class: 'st-rx__stage' }, [imgDay, imgNight, svgEl]);
 
     var tipK = el('span', { class: 'st-floortip__kicker' }), tipN = el('span', { class: 'st-floortip__name' }), tipH = el('span', { class: 'st-floortip__hint' });
@@ -305,7 +308,7 @@
       ]),
       el('div', { class: 'st-rp__foot' }, [pEnter])
     ]);
-    var hint = el('div', { class: 'st-floorhint st-rx__hint', text: touch ? 'Tap a floor, or pick one from the list' : 'Hover over the tower to explore each floor' });
+    var hint = el('div', { class: 'st-floorhint st-rx__hint', text: touch ? 'Tap a floor to explore it' : 'Hover over the tower to explore each floor' });
 
     var rx = el('div', { id: 'st-render', class: 'st-rx', 'aria-hidden': 'true' }, [
       bgA, stage,
@@ -326,31 +329,72 @@
 
     /* Layout: fit the render inside the free area (minus the open panel) */
     var box = { x: 0, y: 0, w: 0, h: 0, s: 1 };
-    function R() { return RENDERS[EXP.tod]; }
+    var curKey = '';
+    function R() { return RENDERS[curKey || renderKey(EXP.tod)]; }
+    function towerBox(rd) {
+      var xs = rd.sil.map(function (p) { return p[0]; }), ys = rd.sil.map(function (p) { return p[1]; });
+      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      return { x0: x0, x1: x1, y0: y0, y1: y1, w: x1 - x0, h: y1 - y0 };
+    }
+    /* Pick the render for this screen shape; swap images when it changes */
+    function syncRender() {
+      var key = renderKey(EXP.tod);
+      if (key === curKey) return false;
+      curKey = key;
+      var other = EXP.tod === 'day' ? 'night' : 'day', okey = other + (key.slice(-1) === 'W' ? 'W' : '');
+      var on = EXP.tod === 'day' ? imgDay : imgNight, off = EXP.tod === 'day' ? imgNight : imgDay;
+      on.src = RENDERS[key].src;
+      if (off.getAttribute('src')) off.src = RENDERS[okey].src;
+      bgA.style.backgroundImage = 'url(' + RENDERS[key].src + ')';
+      drawOverlay();
+      return true;
+    }
+    /* Full-bleed: the render covers the screen and the tower is kept in view,
+       centred in the space left of the floor panel (or above the phone sheet). */
     function layout() {
-      var W = window.innerWidth, H = window.innerHeight, rd = R();
+      syncRender();
+      var W = window.innerWidth, H = window.innerHeight, rd = R(), tb = towerBox(rd);
       var phone = isPhone() && !isPhoneLandscape();
-      var panelW = (EXP.sel >= 0 && !phone) ? Math.min(420, W * 0.4) + 24 : 0;
-      var top = phone ? 70 : 76, bottom = phone ? 16 : 16, left = (isPhone() ? 56 : 92), right = 24 + panelW;
-      if (phone) { left = 46; right = 10; if (EXP.sel >= 0) bottom = Math.round(Math.min(H * 0.62, panel.offsetHeight || H * 0.5)) + 10; }
-      var aw = Math.max(100, W - left - right), ah = Math.max(100, H - top - bottom);
-      var s = Math.min(aw / rd.w, ah / rd.h);
-      box.w = rd.w * s; box.h = rd.h * s; box.s = s;
-      box.x = left + (aw - box.w) / 2; box.y = top + (ah - box.h) / 2;
-      stage.style.transform = 'translate(' + Math.round(box.x) + 'px,' + Math.round(box.y) + 'px)';
-      stage.style.width = Math.round(box.w) + 'px'; stage.style.height = Math.round(box.h) + 'px';
+      var panelOpen = EXP.sel >= 0;
+      var freeR = (panelOpen && !phone) ? W - (Math.min(420, W * 0.4) + 24) : W;
+      var top = phone ? 64 : 72;
+      var freeB = H;
+      if (phone && panelOpen) freeB = H - Math.round(Math.min(H * 0.62, panel.offsetHeight || H * 0.5)) - 8;
+      var s = Math.max(W / rd.w, H / rd.h);
+      // keep the whole tower visible in the free area
+      var fitT = Math.min((freeR - (panelOpen && !phone ? 32 : 4)) / (tb.w * (panelOpen ? 1.08 : 1.01)), (freeB - (panelOpen ? top : 0) - 8) / (tb.h * (panelOpen ? 1.04 : 1.02)));
+      if (s > fitT) s = fitT;
+      var w = rd.w * s, h = rd.h * s;
+      var cx = (tb.x0 + tb.w / 2) * s, cy = (tb.y0 + tb.h / 2) * s;
+      var x = freeR / 2 - cx, y = (top + freeB) / 2 - cy;
+      if (w >= W - 1) x = Math.min(0, Math.max(W - w, x));
+      if (h >= H - 1) y = Math.min(0, Math.max(H - h, y));
+      // never let the tower slip under the top bar or past the free edges
+      if (panelOpen && y + tb.y0 * s < top) y = top - tb.y0 * s;
+      if (x + tb.x1 * s > freeR - 12) x = freeR - 12 - tb.x1 * s;
+      box.w = w; box.h = h; box.s = s; box.x = x; box.y = y;
+      rx.classList.toggle('is-letterboxed', w < W - 1 || h < H - 1);
+      stage.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+      stage.style.width = Math.round(w) + 'px'; stage.style.height = Math.round(h) + 'px';
+    }
+    /* Clip the silhouette to a horizontal slab (Sutherland-Hodgman, two edges) */
+    function clipY(pts, yv, keepAbove) {
+      var out = [];
+      for (var i = 0; i < pts.length; i++) {
+        var a = pts[i], b = pts[(i + 1) % pts.length];
+        var ina = keepAbove ? a[1] <= yv : a[1] >= yv, inb = keepAbove ? b[1] <= yv : b[1] >= yv;
+        if (ina) out.push(a);
+        if (ina !== inb) { var t = (yv - a[1]) / (b[1] - a[1]); out.push([a[0] + t * (b[0] - a[0]), yv]); }
+      }
+      return out;
     }
     function drawOverlay() {
       var rd = R();
       svgEl.setAttribute('viewBox', '0 0 ' + rd.w + ' ' + rd.h);
-      var pts = rd.sil.map(function (p) { return p.join(','); }).join(' ');
-      clipPoly.setAttribute('points', pts); outline.setAttribute('points', pts);
       for (var i = 0; i < NF; i++) {
-        var y0 = rd.lines[i + 1], y1 = rd.lines[i];
-        bands[i].setAttribute('x', 0); bands[i].setAttribute('width', rd.w);
-        bands[i].setAttribute('y', y0); bands[i].setAttribute('height', Math.max(1, y1 - y0));
+        var poly = clipY(clipY(rd.sil, rd.lines[i], true), rd.lines[i + 1], false);
+        bands[i].setAttribute('points', poly.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
       }
-      for (var j = 0; j <= NF; j++) { seps[j].setAttribute('x1', 0); seps[j].setAttribute('x2', rd.w); seps[j].setAttribute('y1', rd.lines[j]); seps[j].setAttribute('y2', rd.lines[j]); }
     }
     function polyHas(pts, x, y) {
       var c = false;
@@ -452,11 +496,9 @@
       if (t === EXP.tod) return;
       EXP.tod = t;
       segDay.setAttribute('aria-pressed', String(t === 'day')); segNight.setAttribute('aria-pressed', String(t === 'night'));
-      if (t === 'night' && !imgNight.getAttribute('src')) imgNight.src = RENDERS.night.src;
       imgDay.classList.toggle('is-on', t === 'day'); imgNight.classList.toggle('is-on', t === 'night');
       rx.classList.toggle('is-night', t === 'night');
-      bgA.style.backgroundImage = 'url(' + RENDERS[t].src + ')';
-      drawOverlay(); layout();
+      curKey = ''; layout();
     }
 
     /* ---------- Mode switching ---------- */
@@ -496,10 +538,9 @@
     var rt = 0;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 80); });
 
-    bgA.style.backgroundImage = 'url(' + RENDERS.day.src + ')';
-    drawOverlay(); layout();
+    layout();
     // Warm the night render after the day one
-    imgDay.addEventListener('load', function () { setTimeout(function () { if (!imgNight.getAttribute('src')) imgNight.src = RENDERS.night.src; }, 1500); });
+    imgDay.addEventListener('load', function () { setTimeout(function () { if (!imgNight.getAttribute('src')) imgNight.src = RENDERS[renderKey('night')].src; }, 1500); });
     window.SkyTreeExperience = { openSplash: function () { show('splash'); }, openRender: function () { show('render'); }, selectFloor: selectFloor, setTod: setTod, state: EXP, hitAt: hitAt, box: box };
   }
 
@@ -941,7 +982,7 @@
       live.textContent = 'Going inside: Hotel Lobby';
       var item = g(DOOR.item);
       var hfov = safe(function () { return TDV.Player.DEFAULT_PANORAMA_HFOV; }) || 100;
-      safe(function () { tour.player.setPanoramaCameraWithSpot(mainPL, item, DOOR.yaw, DOOR.pitch, hfov); });
+      safe(function () { rp.setPanoramaCameraWithSpot(mainPL, item, LOBBY_VIEW.yaw, LOBBY_VIEW.pitch, hfov); });
       mainPL.set('selectedIndex', DOOR.index);
     }
     function activateFloor(i) {
@@ -1220,6 +1261,7 @@
     function goTo(key) {
       var a = AREAS[key];
       if (a.entry == null) return;
+      if (a.entry === DOOR.index) { enterGround(); return; }
       var b = navBtns[key];
       if (b) { b.classList.add('is-loading'); setTimeout(function () { b.classList.remove('is-loading'); }, 1200); }
       mainPL.set('selectedIndex', a.entry);
@@ -1324,7 +1366,7 @@
       live.textContent = state.planMin ? 'Floor plan minimised' : 'Floor plan shown';
     }
     planToggle.addEventListener('click', function (e) { e.stopPropagation(); togglePlan(); });
-    planHead.addEventListener('click', function () { if (state.planMin) togglePlan(); });
+    planHead.addEventListener('click', function () { togglePlan(); });
 
     // Panorama hotspots also toggle/switch the map: keep the skin in charge
     var reassertTimer = 0;

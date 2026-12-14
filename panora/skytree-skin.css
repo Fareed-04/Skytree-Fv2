@@ -532,3 +532,36 @@ body.st-floor-cursor #viewer, body.st-floor-cursor #viewer * { cursor: pointer !
   .st-exp__media { aspect-ratio: 16 / 7; }
   .st-rp__fact dd { white-space: normal; line-height: 1.25; }
 }
+
+/* ---- 15 Dec revision: full-bleed renders, single-floor highlight ---- */
+.st-rx__stage { border-radius: 0; box-shadow: none; }
+.st-rx.is-letterboxed .st-rx__stage { box-shadow: 0 0 120px 40px rgba(12,13,17,0.55); }
+.st-rx__band { fill: rgba(239, 210, 113, 0); stroke: rgba(255, 232, 160, 0); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill 180ms var(--st-ease), stroke 180ms var(--st-ease); }
+.st-rx__band.is-hover { fill: rgba(239, 210, 113, 0.38); stroke: #FFE7A0; stroke-width: 2; filter: drop-shadow(0 0 6px rgba(239,210,113,0.55)); }
+.st-rx__band.is-selected { fill: rgba(239, 210, 113, 0.42); stroke: #FFE7A0; stroke-width: 2; }
+.st-rx.is-night .st-rx__band.is-hover { fill: rgba(255, 236, 170, 0.30); }
+.st-rx__sep, .st-rx__outline { display: none; }
+.st-rx .st-scrim--top { height: 140px; }
+.st-rx__hint { left: 50%; transform: translateX(-50%); }
+/* Splash: always fits the screen, no scrolling */
+.st-splash { overflow: hidden; gap: clamp(12px, 2.4vh, 30px); padding-top: calc(clamp(14px, 3vh, 28px) + var(--st-safe-top)); padding-bottom: calc(clamp(14px, 3vh, 28px) + var(--st-safe-bottom)); }
+.st-splash__logo { width: clamp(130px, min(16vw, 20vh), 210px); }
+.st-splash__title { font-size: clamp(24px, min(3.4vw, 5vh), 46px); }
+.st-splash__cards { width: min(1080px, 100%, calc((100vh - 230px) * 2.1)); }
+.st-exp__media { aspect-ratio: auto; height: clamp(110px, calc(100vh - 420px), 380px); }
+.st-exp__body { padding: clamp(12px, 2vh, 18px) 22px clamp(14px, 2.4vh, 22px); }
+@media (max-width: 760px) and (orientation: portrait) {
+  .st-splash { justify-content: center; }
+  .st-splash__cards { width: 100%; }
+  .st-exp__media { height: clamp(90px, calc((100vh - 470px) / 2), 210px); }
+  .st-exp__text { display: none; }
+  .st-exp__body { padding: 12px 16px 14px; gap: 4px; }
+  .st-exp__title { font-size: 23px; }
+  .st-rail { display: none; }
+  .st-rx__hint { bottom: calc(18px + var(--st-safe-bottom)); white-space: nowrap; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .st-exp__media { height: calc(100vh - 230px); min-height: 70px; }
+  .st-exp__text { display: none; }
+  .st-splash__logo { width: 120px; }
+}
