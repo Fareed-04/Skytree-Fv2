@@ -257,9 +257,9 @@ body.st-floor-cursor #viewer, body.st-floor-cursor #viewer * { cursor: pointer !
 .st-areamap .maplibregl-ctrl-group button + button { border-top: 1px solid rgba(255,255,255,0.1); }
 .st-areamap .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(1.2); }
 .st-areamap .maplibregl-ctrl-bottom-right { margin: 0 calc(var(--st-edge) - 10px + var(--st-safe-right)) calc(var(--st-edge) - 10px + var(--st-safe-bottom)) 0; }
-.st-areamap .maplibregl-ctrl-attrib { background: rgba(16,17,22,0.7); color: rgba(255,255,255,0.7); }
+.st-areamap .maplibregl-ctrl.maplibregl-ctrl-attrib, .st-areamap .maplibregl-ctrl-attrib.maplibregl-compact-show { background: rgba(16,17,22,0.82) !important; color: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.08); }
 .st-areamap .maplibregl-ctrl-attrib a { color: rgba(255,255,255,0.8); }
-.st-areamap .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.st-areamap .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
 
 @media (max-width: 1024px) {
   .st-am__panel { width: 330px; }
