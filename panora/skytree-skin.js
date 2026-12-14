@@ -55,9 +55,9 @@
 
   /* Floors on the Aerial. Boundaries are 3D-horizontal lines on the facade
      (left end, corner, right end) as [yaw, pitch], bottom to top, traced from the
-     render: Ground + 2 podium levels + 15 tower levels. Floor count is estimated
-     from the facade; adjust FLOOR_NAMES / boundaries when the official stack arrives. */
-  var FLOOR_LINES = [[[-12.71,-18.23],[-1.17,-30.36],[24.75,-22.9]],[[-12.71,-13.59],[-1.17,-23.26],[24.75,-17.22]],[[-12.71,-11.56],[-1.17,-19.99],[24.75,-14.7]],[[-12.71,-7.57],[-1.17,-13.29],[24.75,-9.66]],[[-12.71,-5.92],[-1.17,-10.44],[24.75,-7.57]],[[-12.71,-4.62],[-1.17,-8.17],[24.75,-5.91]],[[-12.71,-3.56],[-1.17,-6.31],[24.75,-4.56]],[[-12.71,-2.46],[-1.17,-4.38],[24.75,-3.16]],[[-12.71,-1.34],[-1.17,-2.38],[24.75,-1.72]],[[-12.71,-0.3],[-1.17,-0.54],[24.75,-0.39]],[[-12.71,0.88],[-1.17,1.57],[24.75,1.13]],[[-12.71,2.1],[-1.17,3.73],[24.75,2.69]],[[-12.71,3.25],[-1.17,5.77],[24.75,4.17]],[[-12.71,4.38],[-1.17,7.75],[24.75,5.6]],[[-12.71,5.52],[-1.17,9.76],[24.75,7.07]],[[-12.71,6.61],[-1.17,11.64],[24.75,8.45]],[[-12.71,7.87],[-1.17,13.8],[24.75,10.04]],[[-12.71,9],[-1.17,15.72],[24.75,11.47]],[[-12.71,17.68],[-1.17,29.54],[24.75,22.23]]];
+     render: Ground + 14 floors (confirmed by Panora, 15 Dec 2026): Ground and 2 podium
+     levels, then 12 tower levels. The crown above Level 14 is roof, not a floor. */
+  var FLOOR_LINES = [[[-12.71,-18.23],[-1.17,-30.36],[24.75,-22.9]],[[-12.71,-13.59],[-1.17,-23.26],[24.75,-17.22]],[[-12.71,-11.56],[-1.17,-19.99],[24.75,-14.7]],[[-12.71,-7.57],[-1.17,-13.29],[24.75,-9.66]],[[-12.71,-5.92],[-1.17,-10.44],[24.75,-7.57]],[[-12.71,-4.62],[-1.17,-8.17],[24.75,-5.91]],[[-12.71,-3.56],[-1.17,-6.31],[24.75,-4.56]],[[-12.71,-2.46],[-1.17,-4.38],[24.75,-3.16]],[[-12.71,-1.34],[-1.17,-2.38],[24.75,-1.72]],[[-12.71,-0.3],[-1.17,-0.54],[24.75,-0.39]],[[-12.71,0.88],[-1.17,1.57],[24.75,1.13]],[[-12.71,2.1],[-1.17,3.73],[24.75,2.69]],[[-12.71,3.25],[-1.17,5.77],[24.75,4.17]],[[-12.71,4.38],[-1.17,7.75],[24.75,5.6]],[[-12.71,5.52],[-1.17,9.76],[24.75,7.07]],[[-12.71,6.61],[-1.17,11.64],[24.75,8.45]]];
   /* Tower silhouette (from Panora's hidden polygon mask), [yaw, pitch] */
   var TOWER_SIL = [[-1.33,22.3],[1.5,21.97],[3.47,21.57],[3.84,20.6],[12.41,20.15],[16.27,19.55],[17.05,19.02],[17.48,18.02],[17.55,17.52],[17.37,17.03],[17.31,16.03],[17.69,15.51],[17.9,15],[17.93,14.5],[17.66,14],[17.73,10.44],[17.84,9.92],[18.09,9.4],[17.48,8.9],[17.3,8.39],[17.37,2.23],[17.48,1.72],[17.9,1.21],[17.64,0.7],[17.61,-7.74],[18.38,-8.21],[17.84,-8.7],[17.82,-9.64],[18.67,-10.09],[19.32,-10.54],[19.86,-11.45],[20.42,-11.88],[21.77,-12.28],[21.67,-12.73],[21.38,-13.2],[21.35,-18.38],[21.62,-18.78],[21.72,-19.18],[21.57,-20.41],[21.65,-23.89],[21.48,-24.27],[13.55,-26.93],[5.54,-29.07],[-1.76,-30.53],[-7.92,-23.86],[-9.98,-21.38],[-10.15,12.92],[-10.29,13.4],[-9.99,14.88],[-9.91,15.85],[-10.43,16.76],[-9.22,18.79],[-7.89,19.39],[-6.2,20.02],[-3.88,22.11]];
   var GROUND_PLAN = { src: 'media/map_1280D8C1_3D78_92B8_41C1_CFC9F2536297_en_1.webp', aspect: 623 / 1024 };
@@ -134,6 +134,11 @@
     map: svg('<path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/>'),
     close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
     arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    grid: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>'),
+    sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>'),
+    moon: svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+    back: svg('<path d="M15 6l-6 6 6 6"/>'),
+    pano: svg('<ellipse cx="12" cy="12" rx="9" ry="4.5"/><path d="M12 7.5v9"/><circle cx="12" cy="12" r="9"/>'),
     layers: svg('<path d="M12 4l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/>')
   };
   function isTouch() { return window.matchMedia('(hover: none), (pointer: coarse)').matches; }
@@ -159,6 +164,346 @@
     return window.matchMedia('(max-height: 520px) and (max-width: 1024px)').matches;
   }
   function safe(fn) { try { return fn(); } catch (e) { return undefined; } }
+
+
+  /* ==========================================================================
+     Experience chooser (splash) + Render experience
+     The splash shows at once; the 3DVista tour keeps loading behind it.
+     ========================================================================== */
+  var RENDERS = {"day":{"w":1400,"h":1449,"sil":[[417,180],[435,145],[592,145],[613,180],[613,268],[643,262],[675,245],[697,245],[730,262],[762,268],[762,180],[791,145],[948,145],[965,180],[960,850],[1000,868],[1005,1205],[387,1205],[390,868],[420,850]],"lines":[1205,1058,979,860,826,792,757,723,689,655,621,587,552,518,484,450]},"night":{"w":1407,"h":2500,"sil":[[231,375],[256,327],[569,327],[587,375],[587,585],[650,577],[681,562],[743,562],[775,577],[831,585],[831,375],[850,327],[1162,327],[1187,375],[1218,637],[1218,1387],[1350,1487],[1381,1874],[1381,2230],[31,2230],[31,1874],[62,1487],[187,1387],[187,637]],"lines":[2230,1893,1718,1487,1434,1381,1328,1275,1221,1168,1115,1062,1009,956,903,850]}};
+  RENDERS.day.src = 'panora/assets/render-day.jpg'; RENDERS.night.src = 'panora/assets/render-night.jpg';
+  /* Floor content for the render experience. Copy is a draft: replace with the
+     developer's official floor list. target: where "Enter floor" goes. */
+  function renderFloor(i) {
+    var f = { name: floorName(i), plan: GROUND_PLAN.src, planLabel: 'Ground floor plan' };
+    if (i === 0) {
+      f.zone = 'Arrival'; f.target = 'ground'; f.cta = 'Enter the hotel lobby';
+      f.text = 'The arrival level on Pine Avenue. A colonnaded arcade of shopfronts frames the entrance to the hotel lobby.';
+    } else if (i <= 2) {
+      f.zone = 'Podium'; f.target = 'hotel'; f.cta = 'Enter floor';
+      f.text = 'A podium level behind the grand arched windows of the main façade, directly above the arcade.';
+    } else if (i < 14) {
+      f.zone = 'Residences'; f.target = 'bed3'; f.cta = 'Enter floor';
+      f.text = 'A residential level in the twin towers, with views across Pine Avenue and Lake City. Step inside a finished 3 bed apartment.';
+    } else {
+      f.zone = 'Top floor'; f.target = 'bed3'; f.cta = 'Enter floor';
+      f.text = 'The top floor, directly beneath the crown and mansard roofs of the twin towers.';
+    }
+    return f;
+  }
+
+  var EXP = { ready: false, pending: null, mode: 'splash', tod: 'day', hover: -1, sel: -1 };
+  function api() { return window.SkyTreeSkin; }
+  window.__stOnReady = function () {
+    EXP.ready = true;
+    document.documentElement.classList.add('st-tour-ready');
+    if (EXP.ogStatus) EXP.ogStatus.textContent = 'Ready';
+    if (EXP.mode !== 'tour') api().setCovered(true);
+    if (EXP.pending) { var fn = EXP.pending; EXP.pending = null; fn(); }
+  };
+
+  function bootExperience() {
+    var NS = 'http://www.w3.org/2000/svg';
+    function sv(tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+    var touch = isTouch();
+
+    /* ---------- Splash ---------- */
+    var ogStatus = el('span', { class: 'st-exp__status', text: 'Preparing the tour…' });
+    EXP.ogStatus = ogStatus;
+    function card(kind, kicker, title, text, img, alt, extra) {
+      var btn = el('button', { type: 'button', class: 'st-exp__enter', html: '<span>Enter</span>' + ICON.arrow });
+      btn.setAttribute('aria-label', 'Enter the ' + title.toLowerCase());
+      var c = el('article', { class: 'st-exp st-exp--' + kind }, [
+        el('div', { class: 'st-exp__media' }, [el('img', { src: img, alt: alt, decoding: 'async' })]),
+        el('div', { class: 'st-exp__body' }, [
+          el('span', { class: 'st-kicker', text: kicker }),
+          el('h2', { class: 'st-exp__title', text: title }),
+          el('p', { class: 'st-exp__text', text: text }),
+          el('div', { class: 'st-exp__actions' }, [btn, extra || null])
+        ])
+      ]);
+      c.addEventListener('click', function (e) { if (!e.target.closest('button')) btn.click(); });
+      return { card: c, btn: btn };
+    }
+    var cRender = card('render', 'Architectural renders', 'Render experience',
+      'See the finished tower by day or by night, floor by floor.', 'panora/assets/render-day-thumb.jpg', 'Render of Sky Tree Tower by day');
+    var cGround = card('ground', '360° on site', 'On-ground experience',
+      'Stand on Pine Avenue today and walk through the finished interiors.', 'panora/assets/onground-preview.jpg', 'Aerial 360° view of the Sky Tree Tower site', ogStatus);
+    var splash = el('div', { id: 'st-splash', class: 'st-splash is-open', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Choose your experience' }, [
+      el('div', { class: 'st-splash__bg', 'aria-hidden': 'true' }),
+      el('header', { class: 'st-splash__head' }, [
+        el('img', { class: 'st-splash__logo', src: 'panora/assets/skytree-logo-white.svg', alt: 'Sky Tree Tower' }),
+        el('span', { class: 'st-brand__by', text: 'by HF Developers' })
+      ]),
+      el('div', { class: 'st-splash__intro' }, [
+        el('h1', { class: 'st-splash__title', text: 'Choose your experience' })
+      ]),
+      el('div', { class: 'st-splash__cards' }, [cRender.card, cGround.card])
+    ]);
+
+    /* ---------- Render experience ---------- */
+    var bgA = el('div', { class: 'st-rx__bg' });
+    var imgDay = el('img', { class: 'st-rx__img is-on', src: RENDERS.day.src, alt: 'Sky Tree Tower by day', decoding: 'async' });
+    var imgNight = el('img', { class: 'st-rx__img', alt: 'Sky Tree Tower by night', decoding: 'async' });
+    var svgEl = sv('svg', { class: 'st-rx__svg', preserveAspectRatio: 'none' });
+    var clip = sv('clipPath', { id: 'st-rx-clip' }); var clipPoly = sv('polygon', {}); clip.appendChild(clipPoly);
+    var defs = sv('defs', {}); defs.appendChild(clip); svgEl.appendChild(defs);
+    var gBands = sv('g', { 'clip-path': 'url(#st-rx-clip)' }); svgEl.appendChild(gBands);
+    var outline = sv('polygon', { class: 'st-rx__outline' }); svgEl.appendChild(outline);
+    var NF = RENDERS.day.lines.length - 1;
+    var bands = [], seps = [];
+    for (var i = 0; i < NF; i++) { var r = sv('rect', { class: 'st-rx__band' }); gBands.appendChild(r); bands.push(r); }
+    for (var j = 0; j <= NF; j++) { var l = sv('line', { class: 'st-rx__sep' }); gBands.appendChild(l); seps.push(l); }
+    var stage = el('div', { class: 'st-rx__stage' }, [imgDay, imgNight, svgEl]);
+
+    var tipK = el('span', { class: 'st-floortip__kicker' }), tipN = el('span', { class: 'st-floortip__name' }), tipH = el('span', { class: 'st-floortip__hint' });
+    var tip = el('div', { class: 'st-floortip st-rx__tip' }, [tipK, tipN, tipH]);
+
+    function segBtn(key, label, icon) {
+      var b = el('button', { type: 'button', class: 'st-seg__btn', 'aria-pressed': String(key === 'day'), html: icon + '<span>' + label + '</span>' });
+      b.addEventListener('click', function () { setTod(key); });
+      return b;
+    }
+    var segDay = segBtn('day', 'Day', ICON.sun), segNight = segBtn('night', 'Night', ICON.moon);
+    var seg = el('div', { class: 'st-seg', role: 'group', 'aria-label': 'Time of day' }, [segDay, segNight]);
+    var rxBack = el('button', { type: 'button', class: 'st-iconbtn', 'aria-label': 'Back to experiences', title: 'Back to experiences', html: ICON.grid });
+    var rxMap = el('button', { type: 'button', class: 'st-pillbtn', html: ICON.map + '<span class="st-pillbtn__text">Area map</span>' });
+    rxMap.setAttribute('aria-label', 'Open area map');
+    var rxGround = el('button', { type: 'button', class: 'st-pillbtn', html: ICON.pano + '<span class="st-pillbtn__text">On-ground 360°</span>' });
+    rxGround.setAttribute('aria-label', 'Switch to the on-ground experience');
+
+    var rail = el('nav', { class: 'st-rail', 'aria-label': 'Floors' });
+    var railList = el('ol', { class: 'st-rail__list' });
+    var railBtns = [];
+    for (var k = NF - 1; k >= 0; k--) {
+      (function (idx) {
+        var b = el('button', { type: 'button', class: 'st-rail__btn', text: idx === 0 ? 'G' : String(idx), 'aria-label': floorName(idx) });
+        b.addEventListener('click', function () { selectFloor(idx); });
+        b.addEventListener('mouseenter', function () { setHov(idx, true); });
+        b.addEventListener('mouseleave', function () { setHov(-1, true); });
+        railBtns[idx] = b;
+        railList.appendChild(el('li', null, [b]));
+      })(k);
+    }
+    rail.appendChild(el('span', { class: 'st-rail__label', text: 'Floors' }));
+    rail.appendChild(railList);
+
+    var pK = el('span', { class: 'st-kicker' }), pN = el('h2', { class: 'st-rp__name' }), pT = el('p', { class: 'st-rp__text' });
+    var pImg = el('img', { class: 'st-rp__img', alt: '', decoding: 'async' });
+    var pFacts = el('dl', { class: 'st-rp__facts' });
+    var pPlanLabel = el('span', { class: 'st-rp__planlabel' });
+    var pEnter = el('button', { type: 'button', class: 'st-fcard__cta st-rp__enter', html: '<span>Enter floor</span>' + ICON.arrow });
+    var pClose = el('button', { type: 'button', class: 'st-fcard__close', 'aria-label': 'Close floor details', html: ICON.close });
+    var pPrev = el('button', { type: 'button', class: 'st-fcard__step', 'aria-label': 'Floor below', html: ICON.chevron });
+    var pNext = el('button', { type: 'button', class: 'st-fcard__step st-fcard__step--up', 'aria-label': 'Floor above', html: ICON.chevron });
+    var panel = el('aside', { class: 'st-rp', 'aria-label': 'Floor details', 'aria-hidden': 'true' }, [
+      el('div', { class: 'st-rp__head' }, [el('div', { class: 'st-rp__titles' }, [pK, pN]), el('div', { class: 'st-fcard__steps' }, [pPrev, pNext]), pClose]),
+      el('div', { class: 'st-rp__scroll' }, [
+        pT,
+        pFacts,
+        el('div', { class: 'st-rp__plan' }, [pPlanLabel, el('div', { class: 'st-rp__frame' }, [pImg])])
+      ]),
+      el('div', { class: 'st-rp__foot' }, [pEnter])
+    ]);
+    var hint = el('div', { class: 'st-floorhint st-rx__hint', text: touch ? 'Tap a floor, or pick one from the list' : 'Hover over the tower to explore each floor' });
+
+    var rx = el('div', { id: 'st-render', class: 'st-rx', 'aria-hidden': 'true' }, [
+      bgA, stage,
+      el('div', { class: 'st-scrim st-scrim--top' }),
+      el('header', { class: 'st-rx__top' }, [
+        el('div', { class: 'st-brand' }, [
+          el('img', { class: 'st-brand__logo', src: 'panora/assets/skytree-logo-white.svg', alt: 'Sky Tree Tower' }),
+          el('span', { class: 'st-brand__by', text: 'by HF Developers' })
+        ]),
+        seg,
+        el('div', { class: 'st-rx__utils' }, [rxGround, rxMap, rxBack])
+      ]),
+      rail, hint, tip, panel
+    ]);
+
+    document.body.appendChild(rx);
+    document.body.appendChild(splash);
+
+    /* Layout: fit the render inside the free area (minus the open panel) */
+    var box = { x: 0, y: 0, w: 0, h: 0, s: 1 };
+    function R() { return RENDERS[EXP.tod]; }
+    function layout() {
+      var W = window.innerWidth, H = window.innerHeight, rd = R();
+      var phone = isPhone() && !isPhoneLandscape();
+      var panelW = (EXP.sel >= 0 && !phone) ? Math.min(420, W * 0.4) + 24 : 0;
+      var top = phone ? 70 : 76, bottom = phone ? 16 : 16, left = (isPhone() ? 56 : 92), right = 24 + panelW;
+      if (phone) { left = 46; right = 10; if (EXP.sel >= 0) bottom = Math.round(Math.min(H * 0.62, panel.offsetHeight || H * 0.5)) + 10; }
+      var aw = Math.max(100, W - left - right), ah = Math.max(100, H - top - bottom);
+      var s = Math.min(aw / rd.w, ah / rd.h);
+      box.w = rd.w * s; box.h = rd.h * s; box.s = s;
+      box.x = left + (aw - box.w) / 2; box.y = top + (ah - box.h) / 2;
+      stage.style.transform = 'translate(' + Math.round(box.x) + 'px,' + Math.round(box.y) + 'px)';
+      stage.style.width = Math.round(box.w) + 'px'; stage.style.height = Math.round(box.h) + 'px';
+    }
+    function drawOverlay() {
+      var rd = R();
+      svgEl.setAttribute('viewBox', '0 0 ' + rd.w + ' ' + rd.h);
+      var pts = rd.sil.map(function (p) { return p.join(','); }).join(' ');
+      clipPoly.setAttribute('points', pts); outline.setAttribute('points', pts);
+      for (var i = 0; i < NF; i++) {
+        var y0 = rd.lines[i + 1], y1 = rd.lines[i];
+        bands[i].setAttribute('x', 0); bands[i].setAttribute('width', rd.w);
+        bands[i].setAttribute('y', y0); bands[i].setAttribute('height', Math.max(1, y1 - y0));
+      }
+      for (var j = 0; j <= NF; j++) { seps[j].setAttribute('x1', 0); seps[j].setAttribute('x2', rd.w); seps[j].setAttribute('y1', rd.lines[j]); seps[j].setAttribute('y2', rd.lines[j]); }
+    }
+    function polyHas(pts, x, y) {
+      var c = false;
+      for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        var xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c;
+      }
+      return c;
+    }
+    function hitAt(cx, cy) {
+      var rd = R();
+      var x = (cx - box.x) / box.s, y = (cy - box.y) / box.s;
+      if (x < 0 || y < 0 || x > rd.w || y > rd.h || !polyHas(rd.sil, x, y)) return -1;
+      for (var i = 0; i < NF; i++) if (y <= rd.lines[i] && y >= rd.lines[i + 1]) return i;
+      return -1;
+    }
+
+    function setHov(i, fromRail) {
+      if (i === EXP.hover && !fromRail) return;
+      if (EXP.hover >= 0) { bands[EXP.hover].classList.remove('is-hover'); railBtns[EXP.hover].classList.remove('is-hover'); }
+      EXP.hover = i;
+      rx.classList.toggle('is-hovering', i >= 0);
+      rx.classList.toggle('st-pointer', i >= 0 && !fromRail);
+      if (i < 0) { tip.classList.remove('is-visible'); return; }
+      bands[i].classList.add('is-hover'); railBtns[i].classList.add('is-hover');
+      var f = renderFloor(i);
+      tipK.textContent = f.zone; tipN.textContent = f.name;
+      tipH.textContent = touch ? 'Tap for details' : 'Click for details';
+      tip.classList.add('is-visible');
+      hint.classList.add('is-gone');
+      if (fromRail) placeTipAtBand(i);
+    }
+    function placeTip(x, y) {
+      var w = tip.offsetWidth, h = tip.offsetHeight, W = window.innerWidth, H = window.innerHeight;
+      var tx = x + 18, ty = y - h - 12;
+      if (tx + w > W - 12) tx = x - w - 18;
+      tx = Math.max(12, tx); ty = Math.max(12, Math.min(H - h - 12, ty));
+      tip.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px)';
+    }
+    function placeTipAtBand(i) {
+      var rd = R();
+      var xs = rd.sil.map(function (p) { return p[0]; });
+      var xr = box.x + Math.max.apply(null, xs) * box.s;
+      var ym = box.y + (rd.lines[i] + rd.lines[i + 1]) / 2 * box.s;
+      placeTip(xr - 6, ym + tip.offsetHeight / 2 + 6);
+    }
+
+    stage.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var i = hitAt(e.clientX, e.clientY);
+      setHov(i, false);
+      if (i >= 0) placeTip(e.clientX, e.clientY);
+    });
+    stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') setHov(-1, false); });
+    stage.addEventListener('click', function (e) {
+      var i = hitAt(e.clientX, e.clientY);
+      if (i >= 0) selectFloor(i); else if (EXP.sel >= 0 && touch) closePanel();
+    });
+
+    function selectFloor(i) {
+      if (EXP.sel >= 0) { bands[EXP.sel].classList.remove('is-selected'); railBtns[EXP.sel].removeAttribute('aria-current'); }
+      EXP.sel = i;
+      bands[i].classList.add('is-selected'); railBtns[i].setAttribute('aria-current', 'true');
+      var f = renderFloor(i);
+      pK.textContent = f.zone; pN.textContent = f.name; pT.textContent = f.text;
+      pImg.src = f.plan; pImg.alt = f.planLabel + ' for ' + f.name; pPlanLabel.textContent = f.planLabel;
+      pEnter.querySelector('span').textContent = f.cta;
+      var TOUR_NAMES = { ground: 'Hotel Lobby', hotel: 'Hotel Lobby', aptlobby: 'Apartment Lobby', bed3: '3 Bed Apartment' };
+      pFacts.innerHTML = '';
+      [['Level', i === 0 ? 'G' : String(i)], ['Zone', f.zone], ['360\u00b0 tour', TOUR_NAMES[f.target]]].forEach(function (r) {
+        pFacts.appendChild(el('div', { class: 'st-rp__fact' }, [el('dt', { text: r[0] }), el('dd', { text: r[1] })]));
+      });
+      pPrev.disabled = i <= 0; pNext.disabled = i >= NF - 1;
+      panel.classList.add('is-open'); panel.setAttribute('aria-hidden', 'false');
+      rx.classList.add('has-panel');
+      hint.classList.add('is-gone');
+      if (touch) setHov(-1, true);
+      layout();
+    }
+    function closePanel() {
+      if (EXP.sel < 0) return;
+      bands[EXP.sel].classList.remove('is-selected'); railBtns[EXP.sel].removeAttribute('aria-current');
+      EXP.sel = -1;
+      panel.classList.remove('is-open'); panel.setAttribute('aria-hidden', 'true');
+      rx.classList.remove('has-panel');
+      layout();
+    }
+    pClose.addEventListener('click', closePanel);
+    pPrev.addEventListener('click', function () { if (EXP.sel > 0) selectFloor(EXP.sel - 1); });
+    pNext.addEventListener('click', function () { if (EXP.sel < NF - 1) selectFloor(EXP.sel + 1); });
+    pEnter.addEventListener('click', function () {
+      var f = renderFloor(EXP.sel);
+      enterTour(function () {
+        if (f.target === 'ground') api().enterGround(); else api().goTo(f.target);
+      }, pEnter);
+    });
+
+    function setTod(t) {
+      if (t === EXP.tod) return;
+      EXP.tod = t;
+      segDay.setAttribute('aria-pressed', String(t === 'day')); segNight.setAttribute('aria-pressed', String(t === 'night'));
+      if (t === 'night' && !imgNight.getAttribute('src')) imgNight.src = RENDERS.night.src;
+      imgDay.classList.toggle('is-on', t === 'day'); imgNight.classList.toggle('is-on', t === 'night');
+      rx.classList.toggle('is-night', t === 'night');
+      bgA.style.backgroundImage = 'url(' + RENDERS[t].src + ')';
+      drawOverlay(); layout();
+    }
+
+    /* ---------- Mode switching ---------- */
+    function show(mode) {
+      EXP.mode = mode;
+      splash.classList.toggle('is-open', mode === 'splash');
+      splash.setAttribute('aria-hidden', String(mode !== 'splash'));
+      rx.classList.toggle('is-open', mode === 'render');
+      rx.setAttribute('aria-hidden', String(mode !== 'render'));
+      document.documentElement.classList.toggle('st-in-tour', mode === 'tour');
+      if (api()) api().setCovered(mode !== 'tour');
+      if (mode === 'render') layout();
+    }
+    function enterTour(action, btn) {
+      if (!EXP.ready) {
+        if (btn) btn.classList.add('is-waiting');
+        ogStatus.textContent = 'Preparing the tour…';
+        EXP.pending = function () { if (btn) btn.classList.remove('is-waiting'); enterTour(action); };
+        return;
+      }
+      if (action) action();
+      show('tour');
+    }
+    cRender.btn.addEventListener('click', function () { show('render'); });
+    cGround.btn.addEventListener('click', function () { enterTour(function () { if (api().state.pano !== api().aerialId) api().toAerial(); }, cGround.btn); });
+    rxBack.addEventListener('click', function () { show('splash'); });
+    rxGround.addEventListener('click', function () { enterTour(function () { api().toAerial(); }, rxGround); });
+    rxMap.addEventListener('click', function () { if (api()) api().openAreaMap(); else { EXP.pending = function () { api().openAreaMap(); }; } });
+
+    document.addEventListener('keydown', function (e) {
+      if (EXP.mode !== 'render') return;
+      if (e.key === 'Escape' && EXP.sel >= 0 && !(api() && api().state.mapOpen)) closePanel();
+      if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && EXP.sel >= 0 && !/input|textarea/i.test(e.target.tagName)) {
+        e.preventDefault(); selectFloor(Math.max(0, Math.min(NF - 1, EXP.sel + (e.key === 'ArrowUp' ? 1 : -1))));
+      }
+    });
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 80); });
+
+    bgA.style.backgroundImage = 'url(' + RENDERS.day.src + ')';
+    drawOverlay(); layout();
+    // Warm the night render after the day one
+    imgDay.addEventListener('load', function () { setTimeout(function () { if (!imgNight.getAttribute('src')) imgNight.src = RENDERS.night.src; }, 1500); });
+    window.SkyTreeExperience = { openSplash: function () { show('splash'); }, openRender: function () { show('render'); }, selectFloor: selectFloor, setTod: setTod, state: EXP, hitAt: hitAt, box: box };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootExperience); else bootExperience();
 
   /* ---------- Boot: wait for the 3DVista player ---------- */
   var tries = 0;
@@ -188,6 +533,7 @@
       planMin: false,
       landmarksOn: true,
       mapOpen: false,
+      covered: true,
       applying: false
     };
     var stored = safe(function () { return sessionStorage.getItem(STORE_KEY); });
@@ -232,6 +578,9 @@
     lmBtn.setAttribute('aria-label', 'Show landmarks');
     lmBtn.hidden = true;
     utils.appendChild(lmBtn);
+    var expBtn = el('button', { type: 'button', class: 'st-iconbtn st-iconbtn--exp', 'aria-label': 'Choose experience', title: 'Choose experience', html: ICON.grid });
+    expBtn.addEventListener('click', function () { if (window.SkyTreeExperience) window.SkyTreeExperience.openSplash(); });
+    utils.appendChild(expBtn);
     var mapBtn = el('button', { type: 'button', class: 'st-pillbtn st-pillbtn--map', 'aria-haspopup': 'dialog', html: ICON.map + '<span class="st-pillbtn__text">Area map</span>' });
     mapBtn.setAttribute('aria-label', 'Open area map');
     utils.appendChild(mapBtn);
@@ -298,7 +647,7 @@
     }
 
     var rafId = 0;
-    function landmarksActive() { return state.pano === AERIAL && state.landmarksOn && !state.mapOpen; }
+    function landmarksActive() { return state.pano === AERIAL && state.landmarksOn && !state.mapOpen && !state.covered; }
     function startLandmarks() { if (!rafId) rafId = requestAnimationFrame(tick); }
     function stopLandmarks() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
 
@@ -514,7 +863,7 @@
       document.body.classList.toggle('st-floor-cursor', i >= 0);
       if (i < 0) { floorTip.classList.remove('is-visible'); return; }
       bandEls[i].classList.add('is-hover');
-      tipKicker.textContent = i === 0 ? 'Hotel lobby' : (i <= 2 ? 'Podium' : 'Tower');
+      tipKicker.textContent = i === 0 ? 'Hotel lobby' : (i <= 2 ? 'Podium' : (i === NFLOORS - 1 ? 'Top floor' : 'Tower'));
       tipName.textContent = floorName(i);
       tipHint.textContent = i === 0 ? (isTouch() ? 'Tap to go inside' : 'Click to go inside') : (isTouch() ? 'Tap for the floor plan' : 'Click for the floor plan');
       floorTip.classList.add('is-visible');
@@ -536,7 +885,7 @@
       floorTip.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
     }
 
-    function floorsActive() { return state.pano === AERIAL && !state.mapOpen; }
+    function floorsActive() { return state.pano === AERIAL && !state.mapOpen && !state.covered; }
     var fRaf = 0;
     function fTick() {
       fRaf = 0;
@@ -624,7 +973,7 @@
     function openFloorCard(i) {
       fcLevel = i;
       if (!fcImg.getAttribute('src')) fcImg.src = GROUND_PLAN.src;
-      fcKicker.textContent = i <= 2 ? 'Podium' : 'Tower';
+      fcKicker.textContent = i === 0 ? 'Arrival' : (i <= 2 ? 'Podium' : (i === NFLOORS - 1 ? 'Top floor' : 'Tower'));
       fcName.textContent = floorName(i);
       fcCaption.textContent = 'Showing the ground floor plan.';
       fcPrev.disabled = i <= 1; fcNext.disabled = i >= NFLOORS - 1;
@@ -906,7 +1255,7 @@
 
     function applyPlan() {
       var a = state.area && AREAS[state.area];
-      var hasPlan = !!(a && a.map);
+      var hasPlan = !!(a && a.map) && !state.covered;
       state.applying = true;
       plan.hidden = !hasPlan;
       if (!hasPlan) {
@@ -1007,6 +1356,15 @@
     [300, 1200, 2500].forEach(function (t) { setTimeout(onMediaChange, t); });
 
     requestAnimationFrame(function () { root.classList.add('is-ready'); });
-    window.SkyTreeSkin = { state: state, goTo: goTo, applyPlan: applyPlan, openAreaMap: openAreaMap, closeAreaMap: closeAreaMap, openFloorCard: openFloorCard, hitFloor: hitFloor, floors: fState, places: PLACES };
+    function setCovered(v) {
+      state.covered = !!v;
+      root.classList.toggle('is-covered', state.covered);
+      if (state.covered) { closeFloorCard(true); if (mapViewer.get('visible')) mapViewer.set('visible', false); }
+      else applyPlan();
+      syncLandmarks(); syncFloors();
+    }
+    root.classList.add('is-covered');
+    window.SkyTreeSkin = { state: state, goTo: goTo, applyPlan: applyPlan, openAreaMap: openAreaMap, closeAreaMap: closeAreaMap, openFloorCard: openFloorCard, hitFloor: hitFloor, floors: fState, places: PLACES, enterGround: enterGround, setCovered: setCovered, aerialId: AERIAL, toAerial: function () { mainPL.set('selectedIndex', AREAS.exterior.entry); } };
+    if (typeof window.__stOnReady === 'function') window.__stOnReady();
   }
 })();
