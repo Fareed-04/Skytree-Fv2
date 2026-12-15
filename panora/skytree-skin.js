@@ -141,6 +141,7 @@
     sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>'),
     moon: svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
     back: svg('<path d="M15 6l-6 6 6 6"/>'),
+    vr: svg('<path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.8-2.6a1.8 1.8 0 0 0-3 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/><circle cx="8" cy="11.8" r="1.6"/><circle cx="16" cy="11.8" r="1.6"/>'),
     pano: svg('<ellipse cx="12" cy="12" rx="9" ry="4.5"/><path d="M12 7.5v9"/><circle cx="12" cy="12" r="9"/>'),
     layers: svg('<path d="M12 4l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/>')
   };
@@ -233,8 +234,11 @@
     }
     var cRender = card('render', 'Architectural renders', 'Render experience',
       'See the finished tower by day or by night, floor by floor.', 'panora/assets/render-day-thumb.jpg', 'Render of Sky Tree Tower by day');
+    var vrSplash = el('button', { type: 'button', class: 'st-exp__vr', html: ICON.vr + '<span>View in VR</span>' });
+    vrSplash.setAttribute('aria-label', 'Enter the on-ground experience in VR');
+    var ogExtra = el('span', { class: 'st-exp__extra' }, [vrSplash, ogStatus]);
     var cGround = card('ground', '360° on site', 'On-ground experience',
-      'Stand on Pine Avenue today and walk through the finished interiors.', 'panora/assets/onground-preview.jpg', 'Aerial 360° view of the Sky Tree Tower site', ogStatus);
+      'Stand on Pine Avenue today and walk through the finished interiors.', 'panora/assets/onground-preview.jpg', 'Aerial 360° view of the Sky Tree Tower site', ogExtra);
     var splash = el('div', { id: 'st-splash', class: 'st-splash is-open', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Choose your experience' }, [
       el('div', { class: 'st-splash__bg', 'aria-hidden': 'true' }),
       el('header', { class: 'st-splash__head' }, [
@@ -525,6 +529,7 @@
     cRender.btn.addEventListener('click', function () { show('render'); });
     cGround.btn.addEventListener('click', function () { enterTour(function () { if (api().state.pano !== api().aerialId) api().toAerial(); }, cGround.btn); });
     rxBack.addEventListener('click', function () { show('splash'); });
+    vrSplash.addEventListener('click', function () { enterTour(function () { if (api().state.pano !== api().aerialId) api().toAerial(); api().toggleVR(); }, vrSplash); });
     rxGround.addEventListener('click', function () { enterTour(function () { api().toAerial(); }, rxGround); });
     rxMap.addEventListener('click', function () { if (api()) api().openAreaMap(); else { EXP.pending = function () { api().openAreaMap(); }; } });
 
@@ -622,6 +627,11 @@
     var expBtn = el('button', { type: 'button', class: 'st-iconbtn st-iconbtn--exp', 'aria-label': 'Choose experience', title: 'Choose experience', html: ICON.grid });
     expBtn.addEventListener('click', function () { if (window.SkyTreeExperience) window.SkyTreeExperience.openSplash(); });
     utils.appendChild(expBtn);
+    /* 3DVista VR (headset / cardboard). Must run inside the click for WebXR. */
+    var vrBtn = el('button', { type: 'button', class: 'st-iconbtn st-iconbtn--vr', 'aria-label': 'View in VR', title: 'View in VR', html: ICON.vr });
+    vrBtn.addEventListener('click', function () { toggleVR(); });
+    utils.insertBefore(vrBtn, expBtn);
+    function toggleVR() { safe(function () { rp.toggleVR(); }); }
     var mapBtn = el('button', { type: 'button', class: 'st-pillbtn st-pillbtn--map', 'aria-haspopup': 'dialog', html: ICON.map + '<span class="st-pillbtn__text">Area map</span>' });
     mapBtn.setAttribute('aria-label', 'Open area map');
     utils.appendChild(mapBtn);
@@ -1406,7 +1416,7 @@
       syncLandmarks(); syncFloors();
     }
     root.classList.add('is-covered');
-    window.SkyTreeSkin = { state: state, goTo: goTo, applyPlan: applyPlan, openAreaMap: openAreaMap, closeAreaMap: closeAreaMap, openFloorCard: openFloorCard, hitFloor: hitFloor, floors: fState, places: PLACES, enterGround: enterGround, setCovered: setCovered, aerialId: AERIAL, toAerial: function () { mainPL.set('selectedIndex', AREAS.exterior.entry); } };
+    window.SkyTreeSkin = { toggleVR: toggleVR, state: state, goTo: goTo, applyPlan: applyPlan, openAreaMap: openAreaMap, closeAreaMap: closeAreaMap, openFloorCard: openFloorCard, hitFloor: hitFloor, floors: fState, places: PLACES, enterGround: enterGround, setCovered: setCovered, aerialId: AERIAL, toAerial: function () { mainPL.set('selectedIndex', AREAS.exterior.entry); } };
     if (typeof window.__stOnReady === 'function') window.__stOnReady();
   }
 })();

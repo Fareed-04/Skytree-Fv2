@@ -565,3 +565,11 @@ body.st-floor-cursor #viewer, body.st-floor-cursor #viewer * { cursor: pointer !
   .st-exp__text { display: none; }
   .st-splash__logo { width: 120px; }
 }
+
+/* VR entry */
+.st-exp__extra { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.st-exp__vr { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 18px; border-radius: var(--st-radius); font-size: 14px; font-weight: 600; letter-spacing: 0.03em; color: var(--st-white); border: 1px solid var(--st-hairline-gold) !important; background: rgba(255,255,255,0.04) !important; transition: background var(--st-dur) var(--st-ease), border-color var(--st-dur) var(--st-ease); }
+.st-exp__vr:hover { background: rgba(239,210,113,0.12) !important; border-color: var(--st-gold-bright) !important; }
+.st-exp__vr svg, .st-iconbtn--vr svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.st-exp__vr.is-waiting { opacity: 0.75; }
+@media (max-width: 760px) and (orientation: portrait) { .st-exp__vr { height: 44px; padding: 0 14px; } }
